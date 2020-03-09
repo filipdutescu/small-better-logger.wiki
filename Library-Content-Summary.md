@@ -1,0 +1,13 @@
+All the code which is related to the **SBL** is located in the ```sblogger``` namespace. The loggers are of 3 types: 
+  * **```sblogger::StreamLogger```** (which writes to the standard streams)
+  * **```sblogger::FileLogger```** (which writes to a file) - which also has a specialized derivate,
+    * **```sblogger::DailyLogger```** (which writes to a file that changes daily at the specified time) 
+
+There is also an enum, ```sblogger::STREAM_TYPES``` which is useful when logging with ```sblogger::StreamLogger```, in order to specify STDOUT, STDERR or STDLOG. The library also defines its own custom errors, which help identify issues a user might run into:
+  * ```sblogger::SBLoggerException``` - the default base error from **SBLogger**
+  * ```sblogger::NullOrEmptyPathException``` - thrown when the given file path is null or empty
+  * ```sblogger::NullOrWhitespaceNameException``` - thrown when the given file name is null or whitespace
+  * ```sblogger::InvalidFilePathException``` - thrown when the specified file could not be opened
+  * ```sblogger::TimeRangeException``` - thrown when a time related value is out of bounds (e.g.: hours not in [0, 23])
+
+> ***Note:*** *All those previously mentioned can also be written with lowercase letters (i.e.: ```sblogger::stream_logger```, ```sblogger::stream_types```).*
