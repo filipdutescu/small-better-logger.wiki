@@ -6,7 +6,7 @@ All of those methods allow for the usage of various defined [placeholders](#Plac
 
 ## Logger Methods
 All loggers have the following general methods for printing and formatting messages (inherited from ```sblogger::Logger```):
-  * ```void Write(...)``` - write the message ```const std::string& message``` after replacing all placeholders with the respective parameter value (ex.: ```"{0}"``` will be changed to the value of the first parameter after the string)
+  * ```void Write(...)``` - write the message ```const std::string& message``` after replacing all [placeholders](#Placeholders) with the respective parameter value (ex.: ```"{0}"``` will be changed to the value of the first parameter after the string)
   * ```void WriteLine([...])``` - write the message ```const std::string& message``` after replacing all placeholders with the respective parameter value (ex.: ```"{0}"``` will be changed to the value of the first parameter after the string) and append the newline character (system dependent, define system macros for proper support, check the [Cross-Platform Info](Setting-Up#Cross-Platform-Info))
   * ```void Trace(...)``` - same as the ```sblogger::Write(...)``` method previously mentioned, with the addition that output from the call will only appear if the log level (at the time of the call) is at most ```sblogger::LOG_LEVELS::TRACE```
   * ```void Debug(...)``` - same as the ```sblogger::Write(...)``` method, with the addition that output from the call will only appear if the log level (at the time of the call) is at most ```sblogger::LOG_LEVELS::DEBUG```
@@ -31,7 +31,7 @@ All loggers have the following general methods for printing and formatting messa
 
 ## Logger Predefined Macros
 For all the aforementioned methods of logging there are also compile-time ways of outputting messages to streams. There are predefined macros for each method, with the exception of ```sblogger::Indent```, ```sblogger::Dedent``` and ```sblogger::Flush``` (and each logger's specific methods).
-  * ```SBLOGGER_WRITE(x, ...)``` - write the message ```const std::string& message``` after replacing all placeholders with the respective parameter value (ex.: ```"{0}"``` will be changed to the value of the first parameter after the string)
+  * ```SBLOGGER_WRITE(x, ...)``` - write the message ```const std::string& message``` after replacing all [placeholders](#Placeholders) with the respective parameter value (ex.: ```"{0}"``` will be changed to the value of the first parameter after the string)
   * ```SBLOGGER_WRITELINE(x, ...)``` - same as ```SBLOGGER_WRITE(x, ...)```, but appends the newline character (system dependent, define system macros for proper support, check the [Cross-Platform Info](Setting-Up#Cross-Platform-Info))
   * ```SBLOGGER_TRACE(x, ...)``` - same as the ```SBLOGGER_WRITE(x, ...)``` method previously mentioned, with the addition that output from the call will only appear if the log level (at the time of the call) is at most ```sblogger::LOG_LEVELS::TRACE```
   * ```SBLOGGER_DEBUG(x, ...)``` - same as the ```SBLOGGER_WRITE(x, ...)``` method previously mentioned, with the addition that output from the call will only appear if the log level (at the time of the call) is at most ```sblogger::LOG_LEVELS::DEBUG```
