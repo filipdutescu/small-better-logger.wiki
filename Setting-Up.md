@@ -1,6 +1,4 @@
-### Setting Up
-
-#### Using Older C++ Standards
+## Using Older C++ Standards
 The **SBLogger** library makes use of the predefined [```__cplusplus```](https://en.cppreference.com/w/cpp/preprocessor/replace#Predefined_macros) macro, which provides the compiler version, to auto-detect which code needs to change in order for it to be used in the project it is included in.
 
 If you are using a pre **C++17** (**C++11** or **C++14**) compiler which does not support/properly implement the [```__cplusplus```](https://en.cppreference.com/w/cpp/preprocessor/replace#Predefined_macros) macro (such as **MSVC**), you should define the macro ```SBLOGGER_LEGACY```, in order to use this library. If you are using a pre **C++20** compiler that lacks support for the aforementioned [```__cplusplus```](https://en.cppreference.com/w/cpp/preprocessor/replace#Predefined_macros), you should define the ```SBLOGGER_OLD_DATES``` macro, in order to make use of this library.
@@ -15,14 +13,14 @@ Please define them either before including **SBLogger** or in the first line of 
 
 ***
 
-#### Cross-Platform Info
+## Cross-Platform Info
 In order for **SBLogger** to work properly outside of **MS Windows**, you should define (at the beginning of the file preferably) the following macros:
   * ```#define SBLOGGER_NIX``` - for **Unix/Linux** and **Mac OS X+**
   * ```#define SBLOGGER_OS9``` - for **Mac OS 9 and lower**
 
 > ***Note:*** *There is no need to define any macros for ***Windows***, as that is the default for this library.*
 
-#### Default Log Level
+## Default Log Level
 During compile time, it is possible to set a default log level for all of the loggers, by defining the **```SBLOGGER_LOG_LEVEL```** and giving it a value ranging between 0 and 6 (the meaning will be explained a bit further in this section). **By default**, the loggers are all given the level of **Trace**. All loggers contain the static method ```void sblogger::SetLoggingLevel(const sblogger::LOG_LEVELS& level)```, which can be set to update the logging level at runtime for all loggers (more about ```LOG_LEVELS``` further in this section).
 
 To set the desired log level at compile time, either uncomment the line in the [`SmallBetterLogger.hpp`](SmallBetterLogger/SmallBetterLogger.hpp) file which defines the previously mentioned macro as ```SBLOGGER_LEVEL_TRACE```, or defined your own before including **SBLogger**:
