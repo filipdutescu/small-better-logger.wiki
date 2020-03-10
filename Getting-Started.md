@@ -17,7 +17,7 @@ All you need to do if you wish to use **SBLogger** (in a C++ project) is to clon
 After including the library and defining the required macros/settings, as shown above, to start logging messages all you need to do is create an instance of a logger. All loggers are found in the **```sblogger``` namespace**. 
 
 Here are some quick examples of how to log messages:
-  1. Logging in standard streams (```STDOUT```, ```STDERR``` or ```STDLOG```):
+####  1. Logging in standard streams (```STDOUT```, ```STDERR``` or ```STDLOG```):
 ````cpp
 ...
 #include "SmallBetterLogger.hpp"
@@ -31,7 +31,7 @@ Output:
 ````console
 Hello World!
 ````
-  2. Logging in files:
+####  2. Logging in files:
 ````cpp
 ...
 #include "SmallBetterLogger.hpp"
