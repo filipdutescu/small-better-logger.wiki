@@ -29,7 +29,7 @@ In order for **SBLogger** to work properly outside of **MS Windows**, you should
 > ***Note:*** *There is no need to define any macros for ***Windows***, as that is the default for this library.*
 
 ## Default Log Level
-During compile time, it is possible to set a default log level for all of the loggers, by defining the **```SBLOGGER_LOG_LEVEL```** and giving it a value ranging between 0 and 6 (the meaning will be explained a bit further in this section). **By default**, the loggers are all given the level of **Trace**. All loggers contain the static method ```void sblogger::SetLoggingLevel(const sblogger::LOG_LEVELS& level)```, which can be set to update the logging level at runtime for all loggers (more about ```LOG_LEVELS``` further in this section).
+During compile time, it is possible to set a default log level for all of the loggers, by defining the **```SBLOGGER_LOG_LEVEL```** and giving it a value ranging between 0 and 6 (the meaning will be explained a bit further in this section). **By default**, the loggers are all given the level of **Trace**. All loggers contain the static method ```void sblogger::SetLoggingLevel(const sblogger::LogLevel& level)```, which can be set to update the logging level at runtime for all loggers (more about ```LOG_LEVELS``` further in this section).
 
 To set the desired log level at compile time, either uncomment the line in the [`SmallBetterLogger.hpp`](SmallBetterLogger/SmallBetterLogger.hpp) file which defines the previously mentioned macro as ```SBLOGGER_LEVEL_TRACE```, or defined your own before including **SBLogger**:
 
@@ -55,11 +55,11 @@ The values that ```SBLOGGER_LOG_LEVEL``` macro can take values from 0 to 6, each
 ````
 > ***Note:*** *Should any other value be provided - concretely, any value lower than 0 or higher than 6, ***SBLogger*** will assume a default level of **```SBLOGGER_LEVEL_TRACE```**.*
 
-To change the level of all logs (**for all loggers**, concretely: ```sblogger::StreamLogger```, ```sblogger::FileLogger``` or ```sblogger::DailyLogger```) during runtime, one can use the ```void sblogger::SetLoggingLevel(const sblogger::LOG_LEVELS& level)``` static method, accessible from all of the loggers. It takes as its parameter a value of the ```sblogger::LOG_LEVEL``` enum, which can be one of the following:
+To change the level of all logs (**for all loggers**, concretely: ```sblogger::StreamLogger```, ```sblogger::FileLogger``` or ```sblogger::DailyLogger```) during runtime, one can use the ```void sblogger::SetLoggingLevel(const sblogger::LogLevel& level)``` static method, accessible from all of the loggers. It takes as its parameter a value of the ```sblogger::LOG_LEVEL``` enum, which can be one of the following:
 
 ````cpp
 // Log level enum. Contains all possible log levels, such as TRACE, ERROR, FATAL etc.
-enum class LOG_LEVELS
+enum class LogLevel
 { 
   TRACE /*= 0*/, DEBUG /*= 1*/, INFO /*= 2*/, WARN /*= 3*/, ERROR /*= 4*/, CRITICAL /*= 5*/, OFF /*= 6*/ 
 };
@@ -69,11 +69,11 @@ As you can see, they mirror the previously defined log level macros. With this, 
 
 ````cpp
 ...
-sblogger::Logger::SetLoggingLevel(sblogger::LOG_LEVELS::WARN);  // Example of setting the level to WARN at runtime
+sblogger::Logger::SetLoggingLevel(sblogger::LogLevel::WARN);  // Example of setting the level to WARN at runtime
 ...
 ````
 
-The current logging level can also be found out at runtime, by using the ```const sblogger::LOG_LEVELS sblogger::GetLoggingLevel()``` static method, also found in all loggers:
+The current logging level can also be found out at runtime, by using the ```const sblogger::LogLevel sblogger::GetLoggingLevel()``` static method, also found in all loggers:
 
 ````cpp
 ...
