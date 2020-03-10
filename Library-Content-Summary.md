@@ -23,7 +23,7 @@ enum class LogLevel
   TRACE /*= 0*/, DEBUG /*= 1*/, INFO /*= 2*/, WARN /*= 3*/, ERROR /*= 4*/, CRITICAL /*= 5*/, OFF /*= 6*/ 
 };
 ````
-The ```sblogger::StreamType```
+The ```sblogger::StreamType``` enum is defined in order to specify which of the standard streams can the ```sblogger::StreamLogger``` use (concretely, ```STDOUT```, ```STDERR``` and ```STDLOG```).  
 ````cpp
 // Stream types to be used by a Logger instance
 enum class StreamType
