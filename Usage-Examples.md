@@ -43,7 +43,7 @@ World!
 
 ***
 
-If you wanted to stylize your logs a bit, a basic way to do this is to use a [format](http://github.com/filipdutescu/small-better-logger/wiki) *(WIP)* when instantiating a logger and/or use ```sblogger::Logger::Indent```/```sblogger::Logger::Dedent```, as follows:
+If you wanted to stylize your logs a bit, a basic way to do this is to use a [format](Logging-Messages#Placeholders) when instantiating a logger and/or use ```sblogger::Logger::Indent```/```sblogger::Logger::Dedent```, as follows:
 ````cpp
 ...
 #include "SmallBetterLogger.hpp"
