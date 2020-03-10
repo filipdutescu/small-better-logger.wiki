@@ -15,20 +15,20 @@ In addition to those two enums are defined, ```sblogger::STREAM_TYPES``` which i
 ## Loggers
 
 ## Enums
-
+The ```sblogger::LogLevel``` enum is defined in order to specify all supported log levels that can be used. Its values are given as parameters when [setting the log level at runtime](Setting-Up#Default-Log-Level).
 ````cpp
 // Log level enum. Contains all possible log levels, such as TRACE, ERROR, FATAL etc.
-enum class LOG_LEVELS
-{ 
-	TRACE, DEBUG, INFO, WARN, ERROR, CRITICAL, OFF 
-};
-````
-
-````cpp
-// Log level enum. Contains all possible log levels, such as TRACE, ERROR, FATAL etc.
-enum class LOG_LEVELS
+enum class LogLevel
 { 
   TRACE /*= 0*/, DEBUG /*= 1*/, INFO /*= 2*/, WARN /*= 3*/, ERROR /*= 4*/, CRITICAL /*= 5*/, OFF /*= 6*/ 
+};
+````
+The ```sblogger::StreamType```
+````cpp
+// Stream types to be used by a Logger instance
+enum class StreamType
+{
+	STDOUT /*= 0*/, STDERR /*= 1*/, STDLOG /*= 2*/
 };
 ````
 
