@@ -58,10 +58,12 @@ Derived from the ```SBLoggerException``` class. Thrown when the given file name 
 ````cpp
 // NullOrWhitespaceNameException
 // Thrown when the given file name is null or whitespace
+Derived from the ```SBLoggerException``` class.
 class NullOrWhitespaceNameException;
 using null_or_whitespace_name_exception = NullOrWhitespaceNameException;
 ````
 ### InvalidFilePathException
+Derived from the ```SBLoggerException``` class. Thrown when the specified file could not be opened.
 ````cpp
 // InvalidFilePathException
 // Thrown when the specified file could not be opened
@@ -69,6 +71,7 @@ class InvalidFilePathException;
 using invalid_file_path_exception = InvalidFilePathException;
 ````
 ### TimeRangeException
+Derived from the ```SBLoggerException``` class. Thrown when a time related value is out of bounds (e.g.: hours not in [0, 23]).
 ````cpp
 // TimeRangeException  
 // Thrown when a time related value is out of bounds (e.g.: hours not in [0, 23])
