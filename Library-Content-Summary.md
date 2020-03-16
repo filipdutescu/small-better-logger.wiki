@@ -34,6 +34,8 @@ enum class StreamType
 
 ## Errors
 ### SBLoggerException
+The default base error from **SBLogger**. Contains 
+
 ### NullOrEmptyPathException
 ### NullOrWhitespaceNameException
 ### InvalidFilePathException
