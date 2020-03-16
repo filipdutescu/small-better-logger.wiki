@@ -33,3 +33,8 @@ enum class StreamType
 ````
 
 ## Errors
+### SBLoggerException
+### NullOrEmptyPathException
+### NullOrWhitespaceNameException
+### InvalidFilePathException
+### TimeRangeException
