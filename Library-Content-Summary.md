@@ -34,9 +34,44 @@ enum class StreamType
 
 ## Errors
 ### SBLoggerException
-The default base error from **SBLogger**. Contains 
+The default base error from **SBLogger**. Derived from the ```std::exception``` class. Defined as an abstract class.
+Methods:
+  * ```const char* What()``` - returns the message of the error
+
+````cpp
+// Base exception
+class SBLoggerException;
+using sblogger_exception = SBLoggerException;
+````
 
 ### NullOrEmptyPathException
+Derived from the ```SBLoggerException``` class. Thrown when the given file path is null or empty.
+````cpp
+// NullOrEmptyPathException
+// Thrown when the given file path is null or empty
+class NullOrEmptyPathException;
+using null_or_empty_path_exception = NullOrEmptyPathException;
+````
+
 ### NullOrWhitespaceNameException
+Derived from the ```SBLoggerException``` class. Thrown when the given file name is null or whitespace.
+````cpp
+// NullOrWhitespaceNameException
+// Thrown when the given file name is null or whitespace
+class NullOrWhitespaceNameException;
+using null_or_whitespace_name_exception = NullOrWhitespaceNameException;
+````
 ### InvalidFilePathException
+````cpp
+// InvalidFilePathException
+// Thrown when the specified file could not be opened
+class InvalidFilePathException;
+using invalid_file_path_exception = InvalidFilePathException;
+````
 ### TimeRangeException
+````cpp
+// TimeRangeException  
+// Thrown when a time related value is out of bounds (e.g.: hours not in [0, 23])
+class TimeRangeException;
+using time_range_exception = TimeRangeException;
+````
