@@ -12,6 +12,8 @@ In addition to those two enums are defined, ```sblogger::StreamType``` which is 
 
 > ***Note:*** *All those previously mentioned can also be written with lowercase letters (i.e.: ```sblogger::stream_logger```, ```sblogger::stream_types```).*
 
+> ***Note:*** *All errors when thrown are thrown on the stack, not on the heap.*
+
 ## Loggers
 
 ## Enums
