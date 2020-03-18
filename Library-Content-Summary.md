@@ -15,9 +15,39 @@ In addition to those two enums are defined, ```sblogger::StreamType``` which is 
 > ***Note:*** *All errors when thrown are thrown on the stack, not on the heap.*
 
 ## Loggers
+### Logger
+An abstract class which implements basic logger methods and members (ex.: auto flush, format, replace formatters etc.). More about those methods can be found in the [Logging Messages](Logging-Messages) section. All other loggers inherit it, making it useful if you wish to make use of polymorphism.
+
+````cpp
+// Basic Logger
+// Abstract class which implements basic logger methods and members (ex.: auto flush, format, replace formatters etc)
+class Logger;
+````
+
+### StreamLogger
+````cpp
+// Stream Logger
+// Used to log messages to a non-file stream (ex.: STDOUT, STDERR, STDLOG)
+class StreamLogger;
+````
+
+### FileLogger
+````cpp
+// File Logger
+// Used to log messages to a file stream
+class FileLogger;
+````
+
+### DailyLogger
+````cpp
+// Daily Logger
+// Used to log messages to a file stream, recreated daily at the specified time point
+class DailyLogger; 
+````
 
 ## Enums
-The ```sblogger::LogLevel``` enum is defined in order to specify all supported log levels that can be used. Its values are given as parameters when [setting the log level at runtime](Setting-Up#Default-Log-Level).
+### LogLevel
+Is defined in order to specify all supported log levels that can be used. Its values are given as parameters when [setting the log level at runtime](Setting-Up#Default-Log-Level).
 ````cpp
 // Log level enum. Contains all possible log levels, such as TRACE, ERROR, FATAL etc.
 enum class LogLevel
@@ -25,7 +55,8 @@ enum class LogLevel
   TRACE /*= 0*/, DEBUG /*= 1*/, INFO /*= 2*/, WARN /*= 3*/, ERROR /*= 4*/, CRITICAL /*= 5*/, OFF /*= 6*/ 
 };
 ````
-The ```sblogger::StreamType``` enum is defined in order to specify which of the standard streams can the ```sblogger::StreamLogger``` use (concretely, ```STDOUT```, ```STDERR``` and ```STDLOG```).  
+### StreamType
+Is defined in order to specify which of the standard streams can the ```sblogger::StreamLogger``` use (concretely, ```STDOUT```, ```STDERR``` and ```STDLOG```).  
 ````cpp
 // Stream types to be used by a Logger instance
 enum class StreamType
