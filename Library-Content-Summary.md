@@ -19,6 +19,7 @@ class Logger;
 ````
 
 ### StreamLogger
+Derived from the ```sblogger::Logger``` abstract class, provides functionality for writing logs to any of the standard streams, which can be selected using the ```sblogger::StreamTypes``` enum (concretely, STDOUT, STDERR or STDLOG). The stream can be changed at run time, to any of the available ones.
 ````cpp
 // Stream Logger
 // Used to log messages to a non-file stream (ex.: STDOUT, STDERR, STDLOG)
@@ -26,6 +27,7 @@ class StreamLogger;
 ````
 
 ### FileLogger
+Derived from the ```sblogger::Logger``` abstract class, provides functionality for writing logs to a file stream, provided the file path in which it should write to. It can also clear any log file it writes to, during runtime.
 ````cpp
 // File Logger
 // Used to log messages to a file stream
@@ -33,9 +35,10 @@ class FileLogger;
 ````
 
 ### DailyLogger
+Derived from the ```sblogger::FileLogger``` class, provides the same functionality for writing logs to a file stream, with the addition that once per day it changes said file to a new one, at a specified time point (**by default 00:00:00 AM**).
 ````cpp
 // Daily Logger
-// Used to log messages to a file stream, recreated daily at the specified time point
+// Used to log messages to a file stream, recreated daily at a specified time point
 class DailyLogger; 
 ````
 
