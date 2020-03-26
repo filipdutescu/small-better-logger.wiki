@@ -42,6 +42,41 @@ Hello
 World!
 ````
 
+## Logging with Parameters
+````cpp
+#include "SmallBetterLogger.hpp"
+
+int main()
+{
+  sblogger::StreamLogger logger();
+
+  logger.WriteLine("{0} {1} {2} {0}", "Foo", "bar");
+
+  return 0;
+}
+````
+Output:
+````console
+Foo bar {2} Foo
+````
+Or:
+````cpp
+#include "SmallBetterLogger.hpp"
+
+int main()
+{
+  sblogger::StreamLogger logger();
+
+  logger.WriteLine("{0} {1} ", "Foo", "bar", "foobar");
+
+  return 0;
+}
+````
+Output:
+````console
+Foo bar
+````
+
 ## Adding Formats to Loggers
 ````cpp
 #include "SmallBetterLogger.hpp"
@@ -49,6 +84,7 @@ World!
 int main()
 {
   sblogger::StreamLogger logger("[MyLogFormat] ");
+
   logger.WriteLine("Foo");
   logger.WriteLine("Bar");
 
