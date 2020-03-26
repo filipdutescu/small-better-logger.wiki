@@ -27,6 +27,45 @@ All loggers have the following general methods for printing and formatting messa
 **```sblogger::FileLogger```** (and thus **```sblogger::DailyLogger```** as well) also contains an additional method:
   * ```void ClearLogs()``` - removes all content from the log file
 
+### Logging Objects
+In order to log entire objects sent as parameters, one needs to override ```operator<<``` between the desired class and ```std::ostream```. After that, instances can be passed as parameters to any of the aforementioned methods, as follows:
+
+````cpp
+#include "SmallBetterLogger.h"
+...
+#include <sstream>
+...
+class MyClass
+{
+...
+};
+std::ostream& operator<<(std::ostream& out, const MyClass& myObj)
+{
+  // Send desired info to 'out', i.e.:
+  // out << myObj.GetMyData();
+  ...
+
+  return out;
+}
+
+int main()
+{
+  ...
+  MyClass myObj();
+  ...
+  sblogger::StreamLogger logger();
+  ...
+  logger.WriteLine("{0}", myObj);
+  ...
+  return 0;
+}
+````
+Output:
+````console
+# Assuming the operator added "This is my object" as data to std::ostream
+This is my object
+````
+
 ***
 
 ## Logger Predefined Macros
