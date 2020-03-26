@@ -6,7 +6,7 @@ The quickest way to use **SBLogger** is to simply create an instance of it. Then
 ...
 int main()
 {
-  sblogger::StreamLogger logger;
+  sblogger::StreamLogger logger();
   ...
   logger.WriteLine("Hello");
   logger.Write("{0}!", "World");
