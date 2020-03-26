@@ -102,7 +102,25 @@ Another important aspect concerning this way of logging is that **those macros a
 | **%[^]lvl** | Replace with the aforementioned string that corresponds to the current level | Using ```^``` (```%^lvl```) will use the uppercase string |
 | **%src** | Replace with the name of the current file | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
 | **%fsrc** | Replace with the complete path and name of the current file | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
-| **%ln** | eplace with the current line of the file that the call is made in | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
+| **%ln** | Replace with the current line of the file that the call is made in | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
 | **%fnc** | Replace with the name of the current function (no return type params. etc.) | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
-| Time & Date | [```strftime```](https://en.cppreference.com/w/cpp/chrono/c/strftime) or [```std::chrono::format```](https://en.cppreference.com/w/cpp/chrono/format) | I.e.: ```F% T%``` gives ```2020-03-26 00:00:00``` |
+| **Time & Date** | [```strftime```](https://en.cppreference.com/w/cpp/chrono/c/strftime) or [```std::chrono::format```](https://en.cppreference.com/w/cpp/chrono/format) | i.e.: ```F% T%``` gives ```2020-03-26 00:00:00``` |
 | **%{reset}** | Resets the STDOUT/STDERR/STDLOG colour to the original one | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{black}** | Set STDOUT/STDERR/STDLOG foreground colour to ```black``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{red}** | Set STDOUT/STDERR/STDLOG foreground colour to ```red``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{green}** | Set STDOUT/STDERR/STDLOG foreground colour to ```green``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{yellow}** | Set STDOUT/STDERR/STDLOG foreground colour to ```yellow``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{blue}** | Set STDOUT/STDERR/STDLOG foreground colour to ```blue``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{magenta}** | Set STDOUT/STDERR/STDLOG foreground colour to ```magenta``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{cyan}** | Set STDOUT/STDERR/STDLOG foreground colour to ```cyan``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{white}** | Set STDOUT/STDERR/STDLOG foreground colour to ```white``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-black}** | Set STDOUT/STDERR/STDLOG background colour to ```black``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-red}** | Set STDOUT/STDERR/STDLOG background colour to ```red``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-green}** | Set STDOUT/STDERR/STDLOG background colour to ```green``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-yellow}** | Set STDOUT/STDERR/STDLOG background colour to ```yellow``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-blue}** | Set STDOUT/STDERR/STDLOG background colour to ```blue``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-magenta}** | Set STDOUT/STDERR/STDLOG background colour to ```magenta``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-cyan}** | Set STDOUT/STDERR/STDLOG background colour to ```cyan``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+| **%{bg-white}** | Set STDOUT/STDERR/STDLOG background colour to ```white``` | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
+
+> ***Note: ** Check [ANSI Escape Codes for 3/4 Bit Colors](https://en.wikipedia.org/wiki/ANSI_escape_code#3/4_bit) for the actual values of the colours defined about.*
