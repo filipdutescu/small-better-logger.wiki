@@ -95,3 +95,5 @@ Or:
 ````cpp
 #define SBLOGGER_COLORS
 ````
+
+> ***Note:** Available colours can be found in the [Placeholders](Logging-Messages#Placeholders) section.*
