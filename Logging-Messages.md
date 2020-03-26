@@ -31,6 +31,7 @@ All loggers have the following general methods for printing and formatting messa
 In order to log entire objects sent as parameters, one needs to override ```operator<<``` between the desired class and ```std::ostream```. After that, instances can be passed as parameters to any of the aforementioned methods, as follows:
 
 ````cpp
+...
 #include "SmallBetterLogger.h"
 ...
 #include <sstream>
@@ -57,7 +58,6 @@ int main()
   ...
   logger.WriteLine("{0}", myObj);
   ...
-  return 0;
 }
 ````
 Output:
