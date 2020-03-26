@@ -100,4 +100,7 @@ Another important aspect concerning this way of logging is that **those macros a
 | **%[^]er** | Replace with the string ```"Error"``` | Using ```^``` (```%^er```) will use the string ```"ERROR"``` |
 | **%[^]crt** | Replace with the string ```"Critical"``` | Using ```^``` (```%^crt```) will use the string ```"CRITICAL"``` |
 | **%[^]lvl** | Replace with the aforementioned string that corresponds to the current level | Using ```^``` (```%^lvl```) will use the uppercase string |
-| **%src** | Replace with the name of the current file | Only works using the [predefined macros for logging](wiki/Logging-Messages#Logger-Predefined-Macros) |
+| **%src** | Replace with the name of the current file | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
+| **%fsrc** | Replace with the complete path and name of the current file | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
+| **%ln** | eplace with the current line of the file that the call is made in | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
+| **%fnc** | Replace with the name of the current function (no return type params. etc.) | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
