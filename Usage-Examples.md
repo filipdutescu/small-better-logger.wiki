@@ -59,6 +59,9 @@ Output:
 ````console
 Foo bar {2} Foo
 ````
+
+***
+
 Or:
 ````cpp
 #include "SmallBetterLogger.hpp"
