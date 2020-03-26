@@ -92,7 +92,7 @@ Another important aspect concerning this way of logging is that **those macros a
 
 | Placeholder     | Meaning      | Other      |
 |-----------------|--------------|------------|
-| **{i}** | Replace with the value of the ith parameter from the method call | If parameter i does not exist, the placeholder won't be replaced |
+| **{i}** | Replace with the value of the ith parameter from the method call | If parameter ```i``` does not exist, the placeholder won't be replaced |
 | **%[^]tr** | Replace with the string ```"Trace"``` | Using ```^``` (```%^tr```) will use the string ```"TRACE"``` |
 | **%[^]dbg** | Replace with the string ```"Debug"``` | Using ```^``` (```%^dbg```) will use the string ```"DEBUG"``` |
 | **%[^]inf** | Replace with the string ```"Info"``` | Using ```^``` (```%^inf```) will use the string ```"INFO"``` |
@@ -104,3 +104,5 @@ Another important aspect concerning this way of logging is that **those macros a
 | **%fsrc** | Replace with the complete path and name of the current file | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
 | **%ln** | eplace with the current line of the file that the call is made in | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
 | **%fnc** | Replace with the name of the current function (no return type params. etc.) | Only works using the [predefined macros for logging](Logging-Messages#Logger-Predefined-Macros) |
+| Time & Date | [```strftime```](https://en.cppreference.com/w/cpp/chrono/c/strftime) or [```std::chrono::format```](https://en.cppreference.com/w/cpp/chrono/format) | I.e.: ```F% T%``` gives ```2020-03-26 00:00:00``` |
+| **%{reset}** | Resets the STDOUT/STDERR/STDLOG colour to the original one | Only works using the ```sblogger::StreamLogger```, [with colours enabled](Setting-Up#Using-Colours-in-the-Standard-Streams) |
