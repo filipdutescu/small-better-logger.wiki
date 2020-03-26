@@ -143,3 +143,22 @@ Output:
     [MyLogFormat] Hello World,
 [MyLogFormat] This is my logger!
 ````
+
+## Using Placeholders
+More information about placeholders can be found in the [Placeholders](Logging-Methods#Placeholders) section.
+````cpp
+#include "SmallBetterLogger.hpp"
+
+int main()
+{
+  sblogger::StreamLogger logger("[%Y-%m-%d %H-%M-%S] %msg [%^er]\n");
+  
+  logger.Error("This is an error with a custom format.\n");
+  
+  return 0;
+}
+````
+Output:
+````console
+[2019-11-07 13:37:00] This is an error with a custom format. [ERROR]
+````
