@@ -145,7 +145,7 @@ Output:
 ````
 
 ## Using Placeholders
-More information about placeholders can be found in the [Placeholders](Logging-Methods#Placeholders) section.
+More information about placeholders can be found in the [Placeholders](Logging-Messages#Placeholders) section.
 ````cpp
 #include "SmallBetterLogger.hpp"
 
