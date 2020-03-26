@@ -79,6 +79,28 @@ Output:
 ````console
 Foo bar
 ````
+### Logging an Object
+**This assumes you have followed the steps explained in the [Logging Objects](Logging-Messages#Logging-Objects) section.**
+````cpp
+#include "SmallBetterLogger.h"
+
+class MyClass;
+
+int main()
+{
+  MyClass myObj();
+  sblogger::StreamLogger logger();
+  
+  logger.WriteLine("{0}", myObj);
+
+  return 0;
+}
+````
+Output:
+````console
+# Assuming the operator added "This is my object" as data to std::ostream
+This is my object
+````
 
 ## Adding Formats to Loggers
 ````cpp
