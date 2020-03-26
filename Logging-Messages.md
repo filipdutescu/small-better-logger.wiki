@@ -90,5 +90,13 @@ Another important aspect concerning this way of logging is that **those macros a
 ## Placeholders
 **SBLogger** provides a good amount of placeholders at your disposal, in order to allow easier creation and formatting of logs. They vary from date related placeholders (such as for the current date or time) to colour placeholders (which allow you to add colours for ```sblogger::StreamLogger``` generated output). Below you can find a short summary of the most relevant of those placeholders:
 
-| Placeholder     | Meaning                                                                      | Other                                                                                    |
-|-----------------|------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
+| Placeholder     | Meaning      | Other      |
+|-----------------|--------------|------------|
+| **{i}** | Replace with the value of the ith parameter from the method call | If parameter i does not exist, the placeholder won't be replaced |
+| **%[^]tr** | Replace with the string ```"Trace"``` | Using ```^``` (```%^tr```) will use the string ```"TRACE"``` |
+| **%[^]dbg** | Replace with the string ```"Debug"``` | Using ```^``` (```%^dbg```) will use the string ```"DEBUG"``` |
+| **%[^]inf** | Replace with the string ```"Info"``` | Using ```^``` (```%^inf```) will use the string ```"INFO"``` |
+| **%[^]wn** | Replace with the string ```"Warn"``` | Using ```^``` (```%^wn```) will use the string ```"WARN"``` |
+| **%[^]er** | Replace with the string ```"Error"``` | Using ```^``` (```%^er```) will use the string ```"ERROR"``` |
+| **%[^]crt** | Replace with the string ```"Critical"``` | Using ```^``` (```%^crt```) will use the string ```"CRITICAL"``` |
+| **%[^]lvl** | Replace with the aforementioned string that corresponds to the current level | Using ```^``` (```%^lvl```) will use the uppercase string |
