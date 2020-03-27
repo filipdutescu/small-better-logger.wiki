@@ -2,6 +2,7 @@ All the code which is related to the **SBLogger** is located in the ```sblogger`
   * **```sblogger::StreamLogger```** (which writes to the standard streams)
   * **```sblogger::FileLogger```** (which writes to a file) - which also has a specialized derivate,
     * **```sblogger::DailyLogger```** (which writes to a file that changes daily at the specified time) 
+Each of the loggers mentioned above ensure thread-safety, **```sblogger::StreamLogger```** making use of the ```std::ostream``` mechanisms, while the other two having their own custom ones.
 
 In addition to those two enums are defined, ```sblogger::StreamType``` which is useful when logging with ```sblogger::StreamLogger```, in order to specify STDOUT, STDERR or STDLOG, and ```sblogger::LogLevel```, which is used to define the specific log levels that one can use. The library also contains its own custom errors, which help identify issues a user might run into.
 > ***Note:*** *All those previously mentioned can also be written with lowercase letters (i.e.: ```sblogger::stream_logger```, ```sblogger::stream_types```).*
