@@ -4,7 +4,7 @@ There are 2 ways of logging messages using **SBLogger**:
 
 All of those methods allow for the usage of various defined [placeholders](#Placeholders), with some of those being exclusive to one of the methods (more in the [Placeholders](#Placeholders) section, further below). 
 
-**Each of the loggers ensure thread-safety when writing to streams or manipulating them. Any of the following methods ensure this compliance.**
+**Each of the loggers ensure thread-safety when writing to streams or manipulating them. Any of the following methods enforces compliance with this behaviour.**
 
 ## Logger Methods
 All loggers have the following general methods for printing and formatting messages (inherited from ```sblogger::Logger```):
